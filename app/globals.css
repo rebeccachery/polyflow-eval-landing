@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-ink: #12151a;
+  --color-body-muted: #3a414d;
+  --color-label-muted: #4a5260;
+  --color-border: #dddbd3;
+  --color-border-soft: #e8e6df;
+  --color-row-border: #efede7;
+  --color-input-border: #a9aeb7;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e3a8a;
+  --color-dark-band: #12151a;
+  --color-dark-band-text: #f6f5f1;
+  --color-dark-band-muted: #b8bec8;
+  --color-dark-band-body: #d3d7dd;
+  --color-badge-text: #7a3e00;
+  --color-badge-bg: #fdf1e3;
+  --color-surface-sunken: #fafaf7;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
