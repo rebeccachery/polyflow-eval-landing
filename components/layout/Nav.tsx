@@ -10,14 +10,17 @@ export function Nav() {
         className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-8 py-[18px]"
       >
         <Link href="/" className="flex items-center gap-2.5 text-ink no-underline">
-          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <rect x="1" y="1" width="26" height="26" rx="7" stroke="#12151A" strokeWidth="2" />
-            <path
-              d="M7 17c2-6 4-6 5 0s3 6 5 0 3-6 4-2"
-              stroke="#1D4ED8"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 120 120">
+            <rect x="0" y="0" width="120" height="120" rx="24" fill="#0E1B3D" />
+            <g transform="translate(6 33) scale(0.9)" fill="none" strokeLinecap="round">
+              <path d="M18 48H102" stroke="#FFFFFF" strokeWidth="10" />
+              <path
+                d="M30 48v-14M42 48v-24M66 48v-20M78 48v-28M90 48v-12"
+                stroke="#FFFFFF"
+                strokeWidth="10"
+              />
+              <path d="M54 48v-36" stroke="#0F9D7A" strokeWidth="10" />
+            </g>
           </svg>
           <span className="font-heading text-xl font-bold tracking-[-0.01em]">Polyflow</span>
           <span className="rounded-md border border-border px-[7px] py-0.5 font-mono text-xs text-label-muted">

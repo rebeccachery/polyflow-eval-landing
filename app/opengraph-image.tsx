@@ -1,4 +1,11 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+
+// public/brand/png/app-icon-dark-512.png
+const markDataUrl = `data:image/png;base64,${readFileSync(
+  join(process.cwd(), "public/brand/png/app-icon-dark-512.png")
+).toString("base64")}`;
 
 export const alt = "Polyflow — Speech AI evaluation for Haitian Creole";
 export const size = { width: 1200, height: 630 };
@@ -21,14 +28,7 @@ export default function Image() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              border: "3px solid #F6F5F1",
-            }}
-          />
+          <img src={markDataUrl} alt="" width={56} height={56} style={{ borderRadius: 14 }} />
           <span style={{ fontSize: 56, fontWeight: 700 }}>Polyflow</span>
           <span
             style={{
