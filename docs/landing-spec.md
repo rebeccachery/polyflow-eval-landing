@@ -70,7 +70,6 @@ Anything in `[brackets]` is unknown. Keep it visibly marked, or hide the element
 | Placeholder | Who supplies it |
 |---|---|
 | `[60+ hrs]` private speech | Rebecca, after confirming consent covers evaluation use |
-| `[N]` models benchmarked, all benchmark scores | polyflow-eval Sprint 7 output (`reports/asr/`) |
 | `[X] days` turnaround, `[two business days]` reply time | Rebecca |
 | "paid" speakers and reviewers, the four cities | Rebecca to confirm |
 
@@ -78,6 +77,9 @@ The numbers that are already real come from polyflow-eval:
 
 - **4,473** recordings: `data/exports/cmu_ht_v0.export.json`.
 - **107** speakers (82 train + 10 dev + 15 test): `data/external/cmu_ht_v0/tasks.manifest.json`.
+- **5** models benchmarked, and all ASR benchmark scores (WER, CER, CI, RTF): `reports/asr/cmu_ht_v0/asr_report.json`
+  (cmu_ht_v0 test split, first published run). Count excludes 2 models flagged there as
+  trained on CMU data, listed separately on `/benchmark` as not comparable.
 
 ## Design tokens
 

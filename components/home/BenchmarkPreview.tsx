@@ -23,9 +23,8 @@ export function BenchmarkPreview() {
         <div className="flex w-full min-w-0 flex-[2] lg:basis-[560px] flex-col gap-4">
           <BenchmarkTable />
           <p className="text-[13px] leading-[1.6] text-label-muted">
-            Results are added after the first full run. Models whose training data includes
-            CMU recordings are listed separately, as not comparable. Confidence intervals come
-            from resampling speakers.
+            Models whose training data includes CMU recordings are listed separately, as not
+            comparable. Confidence intervals come from resampling speakers.
           </p>
         </div>
       </div>

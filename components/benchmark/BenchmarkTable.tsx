@@ -1,11 +1,13 @@
-import { Placeholder } from "@/components/ui/Placeholder";
-
+// Real results from polyflow-eval reports/asr/cmu_ht_v0/asr_report.json
+// (cmu_ht_v0 test split, 680 utterances, 15 speakers). Models trained on
+// CMU data (phatjmo/whisper-medium-hat, jsbeaudry/Oswald-ASR-0.6-V2) are
+// excluded here as not comparable; see the caveats on /benchmark.
 const models = [
-  "whisper-large-v3",
-  "whisper-large-v3-turbo",
-  "mms-1b-all",
-  "whisper-small",
-  "whisper-tiny",
+  { name: "mms-1b-all", wer: "15.5%", ci: "[14.0, 17.5]", cer: "4.6%", rtf: "0.038" },
+  { name: "whisper-large-v3-turbo", wer: "51.8%", ci: "[49.1, 55.1]", cer: "15.1%", rtf: "0.037" },
+  { name: "whisper-large-v3", wer: "52.1%", ci: "[50.3, 53.7]", cer: "14.8%", rtf: "0.123" },
+  { name: "whisper-small", wer: "86.1%", ci: "[82.6, 90.4]", cer: "32.4%", rtf: "0.052" },
+  { name: "whisper-tiny", wer: "112.0%", ci: "[105.2, 120.3]", cer: "60.5%", rtf: "0.027" },
 ];
 
 export function BenchmarkTable() {
@@ -23,20 +25,12 @@ export function BenchmarkTable() {
         </thead>
         <tbody className="font-mono text-sm">
           {models.map((model) => (
-            <tr key={model} className="border-t border-row-border">
-              <td className="px-5 py-3.5 font-sans">{model}</td>
-              <td className="px-4 py-3.5">
-                <Placeholder note="Added after the first full benchmark run">—</Placeholder>
-              </td>
-              <td className="px-4 py-3.5 text-label-muted">
-                <Placeholder note="Resampled confidence interval">—</Placeholder>
-              </td>
-              <td className="px-4 py-3.5">
-                <Placeholder note="Added after the first full benchmark run">—</Placeholder>
-              </td>
-              <td className="px-5 py-3.5">
-                <Placeholder note="Added after the first full benchmark run">—</Placeholder>
-              </td>
+            <tr key={model.name} className="border-t border-row-border">
+              <td className="px-5 py-3.5 font-sans">{model.name}</td>
+              <td className="px-4 py-3.5">{model.wer}</td>
+              <td className="px-4 py-3.5 text-label-muted">{model.ci}</td>
+              <td className="px-4 py-3.5">{model.cer}</td>
+              <td className="px-5 py-3.5">{model.rtf}</td>
             </tr>
           ))}
         </tbody>

@@ -3,6 +3,8 @@ import { Placeholder } from "@/components/ui/Placeholder";
 // 4,473 and 107 verified against polyflow-eval:
 //   data/exports/cmu_ht_v0.export.json -> counts.exported
 //   data/external/cmu_ht_v0/tasks.manifest.json -> splits.{train,dev,test}.speakers_with_id (82+10+15)
+// 5 verified against polyflow-eval reports/asr/cmu_ht_v0/asr_report.json -> models
+// (count excludes the 2 models flagged there as trained on CMU data, not comparable).
 const facts = [
   { value: "4,473", label: "checked public recordings" },
   { value: "107", label: "speakers, none shared across train, dev and test" },
@@ -10,10 +12,7 @@ const facts = [
     value: <Placeholder note="Hours of private speech; Rebecca to confirm consent covers this">60+ hrs</Placeholder>,
     label: "private held-out speech, never used for training",
   },
-  {
-    value: <Placeholder note="From polyflow-eval Sprint 7 benchmark output">N</Placeholder>,
-    label: "models benchmarked",
-  },
+  { value: "5", label: "models benchmarked" },
 ];
 
 export function FactsStrip() {

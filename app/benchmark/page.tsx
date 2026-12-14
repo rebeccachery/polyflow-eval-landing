@@ -30,10 +30,49 @@ export default function BenchmarkPage() {
         <BenchmarkTable />
 
         <p className="max-w-[760px] text-sm leading-[1.6] text-label-muted">
-          Results are added after the first full run. Models whose training data includes CMU
-          recordings are listed separately, as not comparable. Confidence intervals come from
-          resampling speakers.
+          Models whose training data includes CMU recordings are listed separately below, as
+          not comparable. Confidence intervals come from resampling speakers.
         </p>
+
+        {/* Contamination-flagged models, from polyflow-eval reports/asr/cmu_ht_v0/asr_report.json */}
+        <div className="flex max-w-[760px] flex-col gap-3">
+          <h2 className="text-base font-semibold text-ink">
+            Models trained on CMU data (not comparable)
+          </h2>
+          <p className="text-sm leading-[1.6] text-body-muted">
+            Their model cards list CMU Haitian Creole recordings in training, so they may have
+            seen these test clips. Shown for completeness only.
+          </p>
+          <div className="w-full min-w-0 overflow-x-auto rounded-card border border-border">
+            <table className="w-full min-w-[520px] border-collapse text-[15px]">
+              <thead>
+                <tr className="bg-surface-sunken text-left text-xs uppercase tracking-[0.04em] text-label-muted">
+                  <th className="px-5 py-3.5 font-semibold">Model</th>
+                  <th className="px-4 py-3.5 font-semibold">WER ↓</th>
+                  <th className="px-4 py-3.5 font-semibold">95% CI</th>
+                  <th className="px-4 py-3.5 font-semibold">CER ↓</th>
+                  <th className="px-5 py-3.5 font-semibold">Real-time factor</th>
+                </tr>
+              </thead>
+              <tbody className="font-mono text-sm">
+                <tr className="border-t border-row-border">
+                  <td className="px-5 py-3.5 font-sans">phatjmo/whisper-medium-hat</td>
+                  <td className="px-4 py-3.5">0.1%</td>
+                  <td className="px-4 py-3.5 text-label-muted">[0.0, 0.4]</td>
+                  <td className="px-4 py-3.5">0.1%</td>
+                  <td className="px-5 py-3.5">0.098</td>
+                </tr>
+                <tr className="border-t border-row-border">
+                  <td className="px-5 py-3.5 font-sans">jsbeaudry/Oswald-ASR-0.6-V2</td>
+                  <td className="px-4 py-3.5">4.6%</td>
+                  <td className="px-4 py-3.5 text-label-muted">[3.4, 6.5]</td>
+                  <td className="px-4 py-3.5">2.0%</td>
+                  <td className="px-5 py-3.5">0.203</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <div className="flex max-w-[760px] flex-col gap-3 border-t border-border pt-8 text-sm leading-[1.6] text-body-muted">
           <h2 className="text-base font-semibold text-ink">Caveats</h2>
@@ -43,10 +82,14 @@ export default function BenchmarkPage() {
             speakers (82 train, 10 dev, 15 test), with no speaker shared across splits.
           </p>
           <p>
-            Full per-model results, error breakdowns and the contamination list will appear
-            here after the first full benchmark run. See{" "}
-            <a href="/methodology">methodology</a> for how splits, contamination and
-            reproducibility are handled.
+            References are the corpus&apos;s own transcripts, spot-checked but not fully
+            human-verified: a reviewer listened to 50 randomly sampled test clips and rejected
+            none (0.0%, 95% CI [0.0, 7.1]).
+          </p>
+          <p>
+            Full per-model error breakdowns (by region, gender, error type and latency) are in
+            the underlying report. See <a href="/methodology">methodology</a> for how splits,
+            contamination and reproducibility are handled.
           </p>
         </div>
       </main>
